@@ -157,6 +157,8 @@ plans whose only browser action is filling a search field or an explicitly
 re-run. Entries expire after ten minutes and the process-local cache holds at
 most 100 plans. A replay error invalidates the plan and is surfaced rather than
 silently retried because some actions may already have run.
+The matching replay test measures model calls dropping from 4 to 0, a 100%
+reduction.
 
 ## Scope
 
