@@ -38,7 +38,7 @@ test('local-agent form displays Ollama connection errors', async ({ page }) => {
   await expect(page.locator('p[role="alert"]')).toHaveText('Could not reach Ollama.');
 });
 
-test('live Ollama goal updates and verifies the storefront from the UI', async ({ page }) => {
+test('live Ollama goal updates and verifies the storefront from the UI', async ({ page }, testInfo) => {
   test.skip(process.env.RUN_OLLAMA_UI_EVALS !== '1', 'Set RUN_OLLAMA_UI_EVALS=1 to run the local Ollama UI evaluation.');
   await page.goto('/');
 
@@ -51,4 +51,5 @@ test('live Ollama goal updates and verifies the storefront from the UI', async (
   await expect(page.getByPlaceholder('Search products...')).toHaveValue('Canvas Daypack');
   await expect(page.locator('.product:visible')).toHaveCount(1);
   await expect(page.locator('.product:visible .stock')).toHaveText('In stock');
+  await page.screenshot({ path: testInfo.outputPath('ollama-live-evaluation.png'), fullPage: true });
 });

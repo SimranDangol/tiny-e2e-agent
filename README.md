@@ -19,6 +19,38 @@ hosted model API was used.
 
 ![Shopping cart showing an item, subtotal, and add-to-cart confirmation](./docs/screenshots/shopping-cart.png)
 
+## Test evidence
+
+The browser screenshot below is captured by the Playwright test after it searches
+for Canvas Daypack and verifies the single in-stock result. The offline suite
+also covers the agent tool loop, replay safeguards, and storefront interactions.
+
+![Playwright test result showing the verified in-stock product search](./docs/screenshots/test-product-search.png)
+
+Run the offline suite with `npm test`. A recent run completed with 23 passed and
+2 skipped; the skipped tests require a live model endpoint and are opt-in.
+
+## Evaluation evidence
+
+The live storefront UI evaluation below passed with local Ollama `qwen2.5:3b`.
+The screenshot is captured by the opt-in Playwright test after it verifies the
+agent's answer and the filtered product result.
+
+![Live Ollama evaluation showing the verified in-stock answer in the storefront](./docs/screenshots/ollama-live-evaluation.png)
+
+Observed locally on 2026-12-06:
+
+| Evaluation | Model/provider | Result |
+| --- | --- | --- |
+| Storefront UI goal | `qwen2.5:3b` / local Ollama | 1/1 passed; 14.7s |
+| Generic browser-agent suite | `qwen2.5:3b` / local Ollama | 0/4 passed; p50 144s, p95 167s; 21 model calls, 76 tool calls |
+
+The generic suite did not meet its pass-rate threshold: this model exceeded
+tool-call limits or returned no tool calls for those workflows. These
+model-specific results are included to show both the successful scoped flow and
+the current limitation. The evaluation also reports token usage when returned
+by the provider, and estimated cost when token prices are configured.
+
 ## Run offline
 
 ```powershell
